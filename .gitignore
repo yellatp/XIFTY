@@ -1,0 +1,43 @@
+# XIFTY: The Talent OS (.gitignore)
+
+# Secrets & Environment
+secrets.txt
+.env
+.env.*
+wrangler.toml
+!.example.wrangler.toml
+
+# Internal Logs & Trackers
+CloudflareDB.md
+Developed.md
+Pending.md
+
+# Dependencies
+node_modules/
+dist/
+build/
+.wrangler/
+.next/
+
+# Tauri Artifacts
+app/src-tauri/target/
+app/src-tauri/gen/
+app/src-tauri/bin/
+*.msi
+*.exe
+*.dmg
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

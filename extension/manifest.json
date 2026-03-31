@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "XIFTY Scout",
+  "version": "1.0.0",
+  "description": "The Talent OS. Scout creators on X, Instagram, Facebook, TikTok, and YouTube with a single click.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://twitter.com/*",
+    "https://x.com/*",
+    "https://www.instagram.com/*",
+    "https://www.facebook.com/*",
+    "https://www.tiktok.com/*",
+    "https://www.youtube.com/*",
+    "https://*.workers.dev/*"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://twitter.com/*",
+        "https://x.com/*",
+        "https://www.instagram.com/*",
+        "https://www.facebook.com/*"
+      ],
+      "js": ["src/content.ts"],
+      "run_at": "document_end"
+    }
+  ]
+}
