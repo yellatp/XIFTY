@@ -16,12 +16,21 @@
  * XIFTY App: Main Routing
  */
 
-import React, { useState } from 'react';
-import Dashboard from './Dashboard';
-import Settings from './Settings';
+import React, { useState } from 'react'
+import Dashboard from './Dashboard'
+import Settings from './Settings'
+import ExtensionSetup from './ExtensionSetup'
+
+const SETUP_KEY = 'xifty_extension_setup_done'
 
 const App = () => {
-  const [currentPage, setCurrentPage] = useState<'dashboard' | 'settings'>('dashboard');
+  const [currentPage, setCurrentPage] = useState<'dashboard' | 'settings'>('dashboard')
+  const [showSetup, setShowSetup] = useState(() => !localStorage.getItem(SETUP_KEY))
+
+  const dismissSetup = () => {
+    localStorage.setItem(SETUP_KEY, '1')
+    setShowSetup(false)
+  }
 
   return (
     <div className="h-screen w-screen overflow-hidden">
@@ -30,8 +39,10 @@ const App = () => {
       ) : (
         <Settings onBack={() => setCurrentPage('dashboard')} />
       )}
-    </div>
-  );
-};
 
-export default App;
+      {showSetup && <ExtensionSetup onDone={dismissSetup} />}
+    </div>
+  )
+}
+
+export default App

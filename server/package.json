@@ -1,18 +1,24 @@
 {
-  "name": "server",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "xifty-brain",
+  "version": "2.0.0",
+  "description": "XIFTY Edge Orchestrator — Cloudflare Worker",
+  "main": "src/index.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev":        "wrangler dev",
+    "deploy":     "wrangler deploy",
+    "db:migrate": "wrangler d1 execute xifty --remote --file=schema.sql",
+    "db:reset":   "wrangler d1 execute xifty --remote --command=\"DROP TABLE IF EXISTS talent;\" && wrangler d1 execute xifty --remote --file=schema.sql",
+    "db:local":   "wrangler d1 execute xifty --local  --file=schema.sql",
+    "secrets":    "wrangler secret put APIFY_API_KEY && wrangler secret put DEEPSEEK_API_KEY",
+    "test":       "node test-run.js"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Pavan Yellathakota",
+  "license": "Apache-2.0",
   "dependencies": {
-    "apify-client": "^2.22.3",
     "hono": "^4.12.9"
   },
+  "notes": "apify-client removed — we use native fetch via Cloudflare Workers runtime",
   "devDependencies": {
     "wrangler": "^4.79.0"
   }

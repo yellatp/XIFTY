@@ -1,0 +1,17 @@
+name = "xifty-brain"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = [ "nodejs_compat" ]
+
+[[d1_databases]]
+binding       = "DB"
+database_name = "xifty-db"
+database_id   = "YOUR_D1_DATABASE_ID_HERE"
+
+# Secrets are set via wrangler CLI — never put keys in this file:
+#   npx wrangler secret put APIFY_API_KEY
+#   npx wrangler secret put DEEPSEEK_API_KEY
+#
+# For local dev, create server/.dev.vars (gitignored):
+#   APIFY_API_KEY=apify_api_xxxx
+#   DEEPSEEK_API_KEY=sk-xxxx
